@@ -57,7 +57,7 @@ export const about = {
     'Long term, I want to become a skilled and dependable engineer who contributes to useful, high-quality products.',
   ],
   now: [
-    'Two papers under review at ECCE 2027: electricity demand forecasting and software defect prediction',
+    'Researching explainable machine learning for health, energy and finance',
     'Looking for an internship or entry-level role in software, ML, data or QA',
     'Student Member, IEEE AIUB Student Branch',
   ],
@@ -106,18 +106,8 @@ export const publications = [
 ];
 
 // Papers submitted and waiting for a decision. Leave the list empty to hide the section.
-export const underReview = [
-  {
-    title: 'Regime-Aware Hybrid Deep Learning for Hourly Electricity Demand Forecasting in Bangladesh',
-    authors: ['A. K. B. Ovi', 'S. K. B. Shanto', 'B. K. Bhawmick'],
-    venue: 'Submitted to ECCE 2027 (International Conference on Electrical, Computer and Communication Engineering)',
-  },
-  {
-    title: 'Software Defect Prediction Using Static Code Metrics: A Pair-Aware and Explainable Machine Learning Approach',
-    authors: ['A. K. B. Ovi', 'H. Saha', 'T. Rahaman', 'M. S. Jahan', 'S. J. Liza', 'M. A. A. Mahmud'],
-    venue: 'Submitted to ECCE 2027 (International Conference on Electrical, Computer and Communication Engineering)',
-  },
-];
+// Papers submitted and waiting for a decision. Leave the list empty to hide the section.
+export const underReview = [];
 
 // Manuscripts still being written. Leave the list empty to hide the section.
 export const inPreparation = [];
