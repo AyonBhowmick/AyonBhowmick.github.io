@@ -313,4 +313,9 @@ export const contact = {
   text:
     "I'm looking for internships and entry-level roles in software engineering, machine learning, data science, QA or research. Email is the fastest way to reach me.",
   references: 'References available on request.',
+  // Contact form. Leave formEndpoint empty and "Send" opens the visitor's email app
+  // with the message filled in. To get messages straight to your inbox instead,
+  // create a free form at formspree.io and paste its link here, e.g.
+  // 'https://formspree.io/f/abcdwxyz'.
+  formEndpoint: '',
 };
