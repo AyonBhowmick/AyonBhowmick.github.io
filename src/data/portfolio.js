@@ -33,6 +33,13 @@ export const profile = {
   ],
 };
 
+// Hero animation: words typed under your name, and the skills that circle your photo.
+export const orbit = {
+  roles: ['Software Developer', 'ML Researcher', 'Explainable AI builder', 'Data Analyst'],
+  inner: ['Python', 'R', 'C++', 'SQL'],
+  outer: ['PyTorch', 'Next.js', 'React', 'SHAP', 'Java', 'C#'],
+};
+
 // The four numbers shown under the hero.
 export const facts = [
   { value: '3.71', label: 'CGPA at AIUB', note: 'out of 4.00' },

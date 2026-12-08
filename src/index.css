@@ -9,7 +9,7 @@
 
 /* Violet Glow. Colours are RGB triplets so Tailwind can add opacity (bg-accent/10).
    Dark is the default; light is used when the visitor's system or the toggle asks for it.
-   The glow is painted once with static gradients: nothing animates on its own. */
+   The glow is static; only the hero (orbit, typing, particles) animates, and it stops for reduced motion. */
 :root {
   --bg: 14 12 22; --panel: 24 20 40; --fg: 237 234 248; --muted: 165 159 189;
   --line: 170 160 210; --accent: 167 139 250; --accent2: 244 114 182; --on-accent: 18 13 31;
@@ -121,6 +121,36 @@ html { scrollbar-color: rgb(var(--accent) / .5) transparent; }
     background: linear-gradient(135deg, rgb(var(--accent) / .22), rgb(var(--accent2) / .14)); border: 1px solid rgb(var(--accent) / .25); }
   .link { color: rgb(var(--accent)); font-weight: 600; }
 }
+
+/* hero "Orbit": photo in the centre, spinning gradient ring, skills circling it */
+.orbit-stage { --ps: 170px; position: relative; display: grid; place-items: center; width: calc(var(--ps) * 1.85); aspect-ratio: 1;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+@media (min-width: 400px) { .orbit-stage { --ps: 185px; } }
+@media (min-width: 640px) { .orbit-stage { --ps: 215px; } }
+@media (min-width: 1024px) { .orbit-stage { --ps: 235px; } }
+.orbit-stage > * { grid-area: 1 / 1; }
+.orbit { position: relative; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgb(var(--line) / .28); animation: orbit-spin linear infinite; }
+.orbit-inner { width: calc(var(--ps) * 1.36); animation-duration: 26s; }
+.orbit-outer { width: calc(var(--ps) * 1.74); animation-duration: 40s; animation-direction: reverse; }
+.orbit-chip { position: absolute; transform: translate(-50%, -50%); }
+.orbit-chip span { display: block; padding: 5px 10px; border-radius: 10px; white-space: nowrap; font: 600 11.5px/1.2 "Inter Variable", sans-serif;
+  color: rgb(var(--fg)); background: rgb(var(--panel)); border: 1px solid rgb(var(--line) / .25);
+  box-shadow: 0 6px 18px -8px rgb(var(--accent) / .8); animation: orbit-spin linear infinite reverse; }
+.orbit-inner .orbit-chip span { animation-duration: 26s; }
+.orbit-outer .orbit-chip span { animation-duration: 40s; animation-direction: normal; }
+.orbit-ring { width: calc(var(--ps) * 1.1); aspect-ratio: 1; border-radius: 50%; position: relative;
+  background: conic-gradient(rgb(var(--accent)), rgb(var(--accent2)), #f59e0b, rgb(var(--accent)));
+  animation: orbit-spin 6s linear infinite; filter: drop-shadow(0 0 22px rgb(var(--accent) / .55)); }
+.orbit-ring::after { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: rgb(var(--bg)); }
+.orbit-photo { width: var(--ps); aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; z-index: 1;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / .6); }
+.orbit-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.typer::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em;
+  background: rgb(var(--accent2)); animation: caret 1s steps(1) infinite; }
+.hero-in { animation: hero-up .8s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes hero-up { from { opacity: 0; transform: translateY(20px); } }
 
 /* status pill */
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
