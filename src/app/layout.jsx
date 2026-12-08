@@ -3,6 +3,7 @@ import { profile, site } from '../data/portfolio.js';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Analytics from '../components/Analytics.jsx';
+import ScrollFX from '../components/ScrollFX.jsx';
 
 const description =
   'Ayon Kumar Bhowmick Ovi: CSE student at AIUB (CGPA 3.71) building software and doing explainable machine-learning research, with 3 conference papers (1 published, 2 accepted) and 9 projects in software, data science and deep learning.';
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <ScrollFX />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>

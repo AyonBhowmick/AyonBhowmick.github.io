@@ -13,6 +13,8 @@ export const profile = {
   shortName: 'Ayon Bhowmick',
   initials: 'AB',
   status: 'Open to internships & entry-level roles',
+  // big statement in the hero; the middle part gets the gradient
+  headline: ['I build software and', 'explainable AI', 'people can trust.'],
   nameMain: 'Ayon Kumar Bhowmick', // shown in white
   nameAccent: 'Ovi', // shown with the violet-pink gradient
   role: ['Software development', 'Explainable ML'],
@@ -40,6 +42,18 @@ export const orbit = {
   outer: ['PyTorch', 'Next.js', 'React', 'SHAP', 'Java', 'C#'],
 };
 
+// Results that scroll across the screen under the hero.
+export const results = [
+  '3 IEEE conference papers',
+  'R² 0.984 · hockey win prediction',
+  '88.54% CNN test accuracy',
+  '4,269 loan applications analysed',
+  'Per-class F1 up to 0.99',
+  '582 team-seasons scraped',
+  '80+ requirements in the MotoHub PRD',
+  'CGPA 3.71 / 4.00',
+];
+
 // The four numbers shown under the hero.
 export const facts = [
   { value: '3.71', label: 'CGPA at AIUB', note: 'out of 4.00' },
@@ -53,7 +67,7 @@ export const navLinks = [
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -85,6 +99,8 @@ export const publications = [
       'Daily Peak Demand Forecasting in Bangladesh: A Leakage-Aware Comparison of Machine Learning, Deep Learning, and a Hybrid RF–Naive Model',
     authors: ['D. P. Karmakar', 'A. K. B. Ovi', 'T. B. Jenny', 'M. M. Hasan'],
     me: 'A. K. B. Ovi',
+    field: 'Energy',
+    methods: ['Machine learning', 'Deep learning', 'Hybrid RF–Naive', 'Leakage-aware evaluation'],
     venue:
       '2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII)',
     place: 'Pabna, Bangladesh, 2026, pp. 1–6',
@@ -97,6 +113,8 @@ export const publications = [
       'An Explainable Stacking Ensemble Framework with SMOTE for Loan Approval Prediction: A CIBIL-Centric Interpretability Analysis',
     authors: ['A. K. B. Ovi', 'S. K. B. Shanto', 'B. K. Bhawmick'],
     me: 'A. K. B. Ovi',
+    field: 'Finance',
+    methods: ['Stacking ensemble', 'SMOTE', 'Explainable AI', 'CIBIL score analysis'],
     venue: '2026 IEEE 8th International Conference on Sustainable Technologies for Industry 5.0 (STI)',
     place: 'Dhaka, Bangladesh, 2026 (to appear)',
   },
@@ -107,6 +125,8 @@ export const publications = [
       'Explainable Machine Learning for Early Dengue Detection Using Routine Blood Parameters: A CTGAN-Balanced Stacking Framework',
     authors: ['A. K. B. Ovi', 'S. K. B. Shanto', 'B. K. Bhawmick', 'D. J. Gomes'],
     me: 'A. K. B. Ovi',
+    field: 'Health',
+    methods: ['Stacking ensemble', 'CTGAN', 'Explainable AI', 'Routine blood tests'],
     venue: '5th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST)',
     place: 'Dhaka, Bangladesh, 2027 (to appear)',
   },
@@ -128,6 +148,9 @@ export const projects = [
     title: 'SkillSwap Connect',
     slug: 'skillswap-connect', // page address: /projects/skillswap-connect/
     kind: 'Web platform',
+    category: 'Web',
+    featured: true,
+    metric: { value: '3 roles', label: 'Learner, Mentor and Admin' },
     tech: ['PHP', 'MongoDB', 'JavaScript', 'HTML', 'CSS'],
     description:
       'A web platform that connects learners and mentors for skill exchange and paid courses, with separate roles for Learners, Mentors and Admins.',
@@ -148,6 +171,9 @@ export const projects = [
     title: 'MotoHub E-Commerce Platform',
     slug: 'motohub-ecommerce', // page address: /projects/motohub-ecommerce/
     kind: 'Full-stack web (team)',
+    category: 'Web',
+    featured: true,
+    metric: { value: '80+', label: 'requirements in the PRD I wrote' },
     tech: ['Next.js', 'TypeScript', 'Supabase'],
     description:
       'A full-stack motorcycle parts store for Bangladesh with fitment search, checkout, bike-wash booking and an admin panel. I collaborated on the build and wrote the product requirements and technical documentation.',
@@ -164,6 +190,9 @@ export const projects = [
     title: 'Hockey Win Percentage Prediction',
     slug: 'hockey-win-percentage-prediction', // page address: /projects/hockey-win-percentage-prediction/
     kind: 'Data science',
+    category: 'ML & Data',
+    featured: true,
+    metric: { value: '0.984', label: 'R² with Random Forest' },
     tech: ['R', 'rvest', 'ggplot2', 'caret', 'Random Forest'],
     description:
       'Scraped 582 hockey team-season records (1990–2011) from the web and predicted each team\'s win percentage with regression models in R.',
@@ -181,6 +210,8 @@ export const projects = [
     title: 'Rice Seed Classification with CNNs',
     slug: 'rice-seed-cnn', // page address: /projects/rice-seed-cnn/
     kind: 'Deep learning',
+    category: 'ML & Data',
+    metric: { value: '88.54%', label: 'test accuracy' },
     tech: ['Python', 'PyTorch', 'CNN'],
     description:
       'Two CNNs trained from scratch in PyTorch to classify 8 Bangladeshi rice seed varieties (BD RiceSeed dataset), comparing a baseline with a regularised model.',
@@ -196,6 +227,8 @@ export const projects = [
     title: 'Loan Approval Data Analysis',
     slug: 'loan-approval-data-analysis', // page address: /projects/loan-approval-data-analysis/
     kind: 'Data analysis',
+    category: 'ML & Data',
+    metric: { value: '4,269', label: 'applications cleaned' },
     tech: ['R', 'tidyverse', 'ggplot2', 'caret'],
     description:
       'Messy loan data made approval decisions hard to analyse. I built an R pipeline that cleans, transforms and balances 4,269 applications without data leakage, then used statistics and charts to find what drives approval.',
@@ -213,6 +246,7 @@ export const projects = [
     title: 'Café Shop Management System',
     slug: 'cafe-shop-management-system', // page address: /projects/cafe-shop-management-system/
     kind: 'Desktop app',
+    category: 'Desktop & DB',
     tech: ['C#', '.NET', 'SQL Server'],
     description:
       'Handles daily café operations and customer orders, with role-based access for Admin and Cashier users.',
@@ -229,6 +263,7 @@ export const projects = [
     title: 'Fund Raiser Management System',
     slug: 'fund-raiser-management-system', // page address: /projects/fund-raiser-management-system/
     kind: 'Database design',
+    category: 'Desktop & DB',
     tech: ['Oracle SQL'],
     description:
       'A central relational database that replaces scattered donor spreadsheets, which caused duplicate records and slow reporting.',
@@ -241,6 +276,7 @@ export const projects = [
     title: 'University Management System',
     slug: 'university-management-system', // page address: /projects/university-management-system/
     kind: 'Desktop app',
+    category: 'Desktop & DB',
     tech: ['Java', 'Swing', 'File I/O'],
     description:
       'A desktop system for student, faculty and administrative records, with role-based login and file-based storage.',
@@ -256,6 +292,7 @@ export const projects = [
     title: 'Virus Invaders',
     slug: 'virus-invaders', // page address: /projects/virus-invaders/
     kind: 'Game',
+    category: 'Game',
     tech: ['C++', 'OpenGL', 'GLUT'],
     description:
       'A 2D game where the player fights viruses and collects vaccines across five levels with changing weather.',
@@ -299,6 +336,28 @@ export const education = [
     degree: 'Secondary School Certificate',
     school: 'National Ideal School',
     result: 'GPA 4.78 / 5.00',
+  },
+];
+
+// Experience timeline (shown with education in the Experience section).
+export const experience = [
+  {
+    when: '2026 – Present',
+    title: 'Undergraduate ML researcher',
+    org: 'AIUB',
+    text: 'Explainable machine learning for energy, finance and health: 1 paper published at IEEE PECCII 2026, 2 accepted at IEEE STI 2026 (oral) and ICREST 2027.',
+  },
+  {
+    when: 'Team project',
+    title: 'Product requirements & documentation',
+    org: 'MotoHub E-Commerce Platform',
+    text: 'Wrote the Product Requirements Document (80+ requirements) and technical documentation, and collaborated on the Next.js, TypeScript and Supabase build.',
+  },
+  {
+    when: '2026 – Present',
+    title: 'Student Member',
+    org: 'IEEE AIUB Student Branch',
+    text: 'Took part in IEEE SPAVe 7.0, the Student Professional Awareness Venture.',
   },
 ];
 

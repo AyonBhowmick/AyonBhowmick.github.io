@@ -36,14 +36,26 @@ function CopyCitation({ paper }) {
   );
 }
 
+const FIELD_ICON = { Energy: 'bolt', Finance: 'coins', Health: 'heart' };
+
 function Paper({ paper, n }) {
   return (
-    <li className="card card-hover paper p-6 sm:p-7">
+    <li className="card card-hover paper grid gap-6 p-6 sm:p-7 md:grid-cols-[150px_minmax(0,1fr)]">
+      <div className="paper-field">
+        <span className="paper-icon"><Icon name={FIELD_ICON[paper.field] || 'ai'} className="h-6 w-6" /></span>
+        <p className="font-display mt-3 text-xl font-bold">{paper.field}</p>
+        <p className="font-mono text-xs text-muted">Paper {n} of {publications.length}</p>
+      </div>
+      <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-mono text-muted">[{n}]</span>
         <span className={`status ${paper.status === 'published' ? 'status-pub' : 'status-acc'}`}>{paper.badge}</span>
       </div>
       <h3 className="mt-3 text-lg font-semibold leading-snug sm:text-xl">{paper.title}</h3>
+      {paper.methods && (
+        <div className="mt-3 flex flex-wrap gap-1.5 text-xs" aria-label="Methods">
+          {paper.methods.map((m) => <span key={m} className="chip">{m}</span>)}
+        </div>
+      )}
       <p className="mt-3 text-sm leading-relaxed text-muted">
         <Authors list={paper.authors} me={paper.me} />. <em>{paper.venue}</em>, {paper.place}.
       </p>
@@ -55,6 +67,7 @@ function Paper({ paper, n }) {
           </a>
         )}
         <CopyCitation paper={paper} />
+      </div>
       </div>
     </li>
   );
@@ -84,7 +97,13 @@ export default function Research() {
   return (
     <Section id="research" number="02" label="Research" title="Publications & research" tint
              intro="Most of my research applies machine learning to health, energy and finance, and explains its predictions with tools like SHAP and Grad-CAM.">
-      <div className="flex flex-wrap gap-2">
+      <dl className="research-glance">
+        <div><dt>Conference papers</dt><dd>{publications.length}</dd></div>
+        <div><dt>Published (IEEE)</dt><dd>{publications.filter((p) => p.status === 'published').length}</dd></div>
+        <div><dt>Accepted</dt><dd>{publications.filter((p) => p.status === 'accepted').length}</dd></div>
+        <div><dt>Fields</dt><dd className="!text-lg">{Array.from(new Set(publications.map((p) => p.field))).join(' · ')}</dd></div>
+      </dl>
+      <div className="mt-6 flex flex-wrap gap-2">
         {researchInterests.map((r) => <span key={r} className="chip">{r}</span>)}
       </div>
       <ol className="mt-8 space-y-4">

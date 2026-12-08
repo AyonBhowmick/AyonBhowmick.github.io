@@ -61,7 +61,8 @@ export default function Header() {
         </ul>
 
         <div className="flex flex-none items-center gap-2">
-          <a href={profile.cv} target="_blank" rel="noopener" className="btn btn-primary hidden !px-4 !py-2.5 sm:inline-flex">Resume</a>
+          <a href={profile.cv} target="_blank" rel="noopener" className="btn btn-ghost hidden !px-4 !py-2.5 lg:inline-flex">Resume</a>
+          <a href="/#message" className="btn btn-primary hidden !px-4 !py-2.5 sm:inline-flex">Hire me</a>
           <button type="button" onClick={toggleTheme} className="icon-btn" aria-label="Switch between light and dark theme">
             <span className="icon-moon"><Icon name="moon" className="h-[18px] w-[18px]" /></span>
             <span className="icon-sun"><Icon name="sun" className="h-[18px] w-[18px]" /></span>

@@ -1,4 +1,4 @@
-import { facts, profile, orbit } from '../data/portfolio.js';
+import { facts, profile, orbit, results } from '../data/portfolio.js';
 import Icon from './Icon.jsx';
 import { Typer, CountUp, Particles, Tilt } from './HeroFX.jsx';
 
@@ -47,7 +47,10 @@ export default function Hero() {
         {/* right: status, intro, buttons, links */}
         <div className="hero-in order-3 min-w-0 text-center lg:text-left" style={{ animationDelay: '.15s' }}>
           <p className="pill"><i aria-hidden="true" />{profile.status}</p>
-          <p className="mx-auto mt-4 max-w-md text-[16px] leading-relaxed text-fg/85 lg:mx-0">{profile.lead}</p>
+          <p className="font-display mx-auto mt-5 max-w-md text-[26px] font-bold leading-[1.15] tracking-tight sm:text-[30px] lg:mx-0">
+            {profile.headline[0]} <span className="grad-text">{profile.headline[1]}</span> {profile.headline[2]}
+          </p>
+          <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed text-muted lg:mx-0">{profile.lead}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a href="/#projects" className="btn btn-primary">View projects <Icon name="arrowRight" className="h-4 w-4" /></a>
             <a href={profile.cv} target="_blank" rel="noopener" className="btn btn-ghost"><Icon name="download" className="h-4 w-4" /> Download CV</a>
@@ -61,7 +64,16 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 max-w-site px-4 sm:px-6 lg:mt-16">
+      {/* results ticker: real numbers from papers and projects */}
+      <div className="ticker mt-14 lg:mt-16" aria-label="Highlights">
+        <ul className="ticker-track">
+          {[...results, ...results].map((r, i) => (
+            <li key={i} aria-hidden={i >= results.length ? true : undefined}><span className="ticker-dot" aria-hidden="true" />{r}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-site px-4 sm:px-6">
         <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} className="card stat flex flex-col p-5">

@@ -226,7 +226,65 @@ dialog.lightbox[open] { display: grid; place-items: center; }
   background: rgb(255 255 255 / .1); color: #fff; transition: background .15s; }
 .lb-btn:hover { background: rgb(255 255 255 / .24); }
 
+/* results ticker under the hero: scrolls on its own, pauses on hover */
+.ticker { position: relative; overflow: hidden; border-block: 1px solid rgb(var(--line) / .12); background: rgb(var(--panel) / .35);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; gap: 44px; padding: 14px 22px; animation: ticker 42s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track li { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font: 600 15px/1 "Sora Variable", sans-serif; color: rgb(var(--fg) / .85); }
+.ticker-dot { width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent2))); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* scroll progress bar + back-to-top button */
+.scroll-bar { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
+.scroll-bar span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent2))); }
+.to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  background: rgb(var(--panel) / .92); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+
+/* sections fade in as they reach the screen (class added by ScrollFX only) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* project covers: category + live badges, larger featured cover */
+.cover-big { aspect-ratio: 16 / 10.5; border-radius: 16px; }
+.cover-tag, .live-tag { position: absolute; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: .28rem .65rem;
+  border-radius: 999px; font-size: .72rem; font-weight: 700; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cover-tag { left: 12px; background: rgb(14 12 22 / .72); color: #ece8ff; border: 1px solid rgb(255 255 255 / .14); }
+.live-tag { right: 12px; background: rgb(6 40 24 / .78); color: #86efac; border: 1px solid rgb(134 239 172 / .35); }
+.live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: live 2s infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgb(34 197 94 / .7); } 70%, 100% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0); } }
+.feat { border-radius: 24px; }
+.metric { display: flex; align-items: baseline; gap: 12px; padding: 14px 18px; border-radius: 14px; width: fit-content; max-width: 100%;
+  background: rgb(var(--accent) / .08); border: 1px solid rgb(var(--accent) / .22); }
+.metric b { font: 800 34px/1 "Sora Variable", sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.metric span { font-size: 14px; color: rgb(var(--muted)); }
+
+/* project filter buttons */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 999px; border: 1px solid rgb(var(--line) / .16); background: rgb(var(--panel) / .5); }
+.filters button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; min-height: 38px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  color: rgb(var(--muted)); transition: color .15s, background .15s; }
+.filters button span { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgb(var(--line) / .12); }
+.filters button:hover { color: rgb(var(--fg)); }
+.filters button[aria-pressed="true"] { color: rgb(var(--on-accent)); background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent2))); }
+.filters button[aria-pressed="true"] span { background: rgb(255 255 255 / .22); }
+
+/* research: numbers at a glance + field column on each paper */
+.research-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.research-glance > div { padding: 16px 18px; border-radius: 16px; background: rgb(var(--panel) / .7); border: 1px solid rgb(var(--line) / .12); }
+.research-glance dt { font-size: 13px; color: rgb(var(--muted)); }
+.research-glance dd { margin-top: 4px; font: 800 30px/1.1 "Sora Variable", sans-serif; }
+@media (max-width: 767px) { .research-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.paper-field { display: flex; flex-direction: column; align-items: flex-start; }
+@media (min-width: 768px) { .paper-field { border-right: 1px solid rgb(var(--line) / .12); padding-right: 20px; } }
+.paper-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: rgb(var(--on-accent));
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent2))); box-shadow: 0 10px 24px -10px rgb(var(--accent) / .9); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .ticker-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+  .ticker-track li[aria-hidden="true"] { display: none; }
 }
