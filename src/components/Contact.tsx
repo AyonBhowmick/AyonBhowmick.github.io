@@ -1,21 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import { contact, profile } from '../data/portfolio.js';
-import Icon from './Icon.jsx';
+import { useState, type FormEvent } from 'react';
+import { contact, profile } from '../data/portfolio';
+import Icon from './Icon';
 
 const row = 'contact-row block p-4';
-const field = 'mt-1.5 w-full rounded-xl border border-line/25 bg-bg/60 px-4 py-3 text-[16px] text-fg placeholder:text-muted/70 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30';
+const field = 'mt-1.5 w-full rounded-xl border border-line/25 bg-bg/60 px-4 py-3 text-[16px] text-fg placeholder:text-muted/70 outline-hidden transition focus:border-accent focus:ring-2 focus:ring-accent/30';
 
 // Message form. With contact.formEndpoint (Formspree) it sends the message directly;
 // without it, it opens the visitor's email app with everything filled in.
 function MessageForm() {
-  const [state, setState] = useState('idle'); // idle | sending | sent | error | mailto
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'mailto'>('idle');
 
-  async function submit(e) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = e.currentTarget;
-    const d = Object.fromEntries(new FormData(f));
+    const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v)]));
     if (d._gotcha) return; // hidden field only bots fill in
     if (!contact.formEndpoint) {
       const subject = d.subject || `Portfolio message from ${d.name}`;
@@ -107,7 +107,7 @@ export default function Contact() {
                 <p className="text-xs uppercase tracking-wider text-muted">Email</p>
                 <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono select-all break-all text-[15px]">{profile.email}</span>
-                  <button type="button" onClick={copyEmail} className="btn btn-ghost !px-3 !py-1.5 !text-xs" aria-live="polite">
+                  <button type="button" onClick={copyEmail} className="btn btn-ghost px-3! py-1.5! text-xs!" aria-live="polite">
                     <Icon name={label === 'Copied' ? 'check' : 'copy'} className="h-3.5 w-3.5" /> {label}
                   </button>
                 </div>

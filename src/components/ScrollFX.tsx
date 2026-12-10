@@ -1,13 +1,12 @@
 'use client';
 
-// Page-wide scroll effects: a thin progress bar at the top, a back-to-top button,
-// and sections that fade in as they reach the screen. Content is never hidden
-// unless this script runs, and nothing animates for reduced motion.
+// Page-wide scroll effects: a thin progress bar at the top and a back-to-top button.
+// Section and card reveals are done with Motion (see motion.tsx).
 import { useEffect, useRef, useState } from 'react';
-import Icon from './Icon.jsx';
+import Icon from './Icon';
 
 export default function ScrollFX() {
-  const bar = useRef(null);
+  const bar = useRef<HTMLSpanElement>(null);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -25,24 +24,10 @@ export default function ScrollFX() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
-    let io;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced && 'IntersectionObserver' in window) {
-      const els = document.querySelectorAll('main section:not(#top)');
-      els.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.9) el.classList.add('reveal');
-      });
-      io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -12% 0px' });
-      els.forEach((el) => io.observe(el));
-    }
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
-      io?.disconnect();
     };
   }, []);
 

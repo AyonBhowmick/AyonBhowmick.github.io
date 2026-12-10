@@ -1,5 +1,5 @@
-import { profile } from '../data/portfolio.js';
-import Icon from './Icon.jsx';
+import { profile } from '../data/portfolio';
+import Icon from './Icon';
 
 export default function Footer() {
   return (
@@ -10,9 +10,9 @@ export default function Footer() {
           <p className="mt-1">© {new Date().getFullYear()} · Built with Next.js &amp; Tailwind CSS</p>
         </div>
         <div className="flex items-center gap-2">
-          <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" className="icon-btn !h-9 !w-9"><Icon name="github" className="h-4 w-4" /></a>
-          <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="icon-btn !h-9 !w-9"><Icon name="linkedin" className="h-4 w-4" /></a>
-          <a href="#" aria-label="Back to top" className="icon-btn !h-9 !w-9"><Icon name="arrowUp" className="h-4 w-4" /></a>
+          <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" className="icon-btn h-9! w-9!"><Icon name="github" className="h-4 w-4" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="icon-btn h-9! w-9!"><Icon name="linkedin" className="h-4 w-4" /></a>
+          <a href="#" aria-label="Back to top" className="icon-btn h-9! w-9!"><Icon name="arrowUp" className="h-4 w-4" /></a>
         </div>
       </div>
     </footer>

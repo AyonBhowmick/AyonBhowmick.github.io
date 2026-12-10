@@ -1,5 +1,5 @@
 // Small table diagram for projects that are a database design.
-export default function Schema({ tables }) {
+export default function Schema({ tables }: { tables: string[] }) {
   return (
     <div className="cover schema" role="img" aria-label={`Database tables: ${tables.join(', ')}`}>
       <div className="flex flex-wrap items-center justify-center gap-2.5">

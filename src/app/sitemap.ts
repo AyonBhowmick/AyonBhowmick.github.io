@@ -1,4 +1,4 @@
-import { projects, site } from '../data/portfolio.js';
+import { projects, site } from '../data/portfolio';
 
 export const dynamic = 'force-static';
 

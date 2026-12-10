@@ -4,11 +4,16 @@
 // rebuild the site automatically.
 // =====================================================================
 
+import type {
+  About, Achievement, Contact, EducationItem, ExperienceItem, Fact, NavLink, Orbit,
+  Profile, Project, Publication, SkillGroup, WorkInProgress,
+} from './types';
+
 export const site = {
   url: 'https://ayon-bhowmick-portfolio.vercel.app/',
 };
 
-export const profile = {
+export const profile: Profile = {
   name: 'Ayon Kumar Bhowmick Ovi',
   shortName: 'Ayon Bhowmick',
   initials: 'AB',
@@ -36,14 +41,14 @@ export const profile = {
 };
 
 // Hero animation: words typed under your name, and the skills that circle your photo.
-export const orbit = {
+export const orbit: Orbit = {
   roles: ['Software Developer', 'ML Researcher', 'Explainable AI builder', 'Data Analyst'],
   inner: ['Python', 'R', 'C++', 'SQL'],
   outer: ['PyTorch', 'Next.js', 'React', 'SHAP', 'Java', 'C#'],
 };
 
 // Results that scroll across the screen under the hero.
-export const results = [
+export const results: string[] = [
   '3 IEEE conference papers',
   'R² 0.984 · hockey win prediction',
   '88.54% CNN test accuracy',
@@ -55,14 +60,14 @@ export const results = [
 ];
 
 // The four numbers shown under the hero.
-export const facts = [
+export const facts: Fact[] = [
   { value: '3.71', label: 'CGPA at AIUB', note: 'out of 4.00' },
   { value: '3', label: 'Conference papers', note: '1 published · 2 accepted' },
   { value: 'IEEE', label: 'Student Member', note: 'AIUB Student Branch · 2026 – Present' },
   { value: '9', label: 'Projects', note: 'software · data science · deep learning' },
 ];
 
-export const navLinks = [
+export const navLinks: NavLink[] = [
   { id: 'about', label: 'About' },
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
@@ -71,7 +76,7 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const about = {
+export const about: About = {
   paragraphs: [
     "I'm studying for a B.Sc in Computer Science and Engineering at American International University-Bangladesh (AIUB), where I've been since January 2023.",
     'I want to start my career in a challenging role where I can apply software development, machine learning and data analysis to real problems, working alongside experienced engineers and learning modern tools and industry practice.',
@@ -84,14 +89,14 @@ export const about = {
   ],
 };
 
-export const researchInterests = [
+export const researchInterests: string[] = [
   'Machine Learning', 'Deep Learning', 'Explainable AI', 'Data Analytics', 'Natural Language Processing',
   'Computer Vision', 'Data Mining', 'Business Intelligence', 'Data Science',
 ];
 
 // "me" is your name exactly as it appears in the author list (shown in bold).
 // status: 'published' shows a DOI link; 'accepted' shows a badge only.
-export const publications = [
+export const publications: Publication[] = [
   {
     status: 'published',
     badge: 'Published · IEEE',
@@ -134,16 +139,16 @@ export const publications = [
 
 // Papers submitted and waiting for a decision. Leave the list empty to hide the section.
 // Papers submitted and waiting for a decision. Leave the list empty to hide the section.
-export const underReview = [];
+export const underReview: WorkInProgress[] = [];
 
 // Manuscripts still being written. Leave the list empty to hide the section.
-export const inPreparation = [];
+export const inPreparation: WorkInProgress[] = [];
 
 // Screenshots live in public/img/projects/. Each one has a full-size file
 // (name.webp) and a small one for the card (name-sm.webp).
 // "contain: true" shows the whole image instead of cropping it.
 // "schema" draws a small diagram of the tables when there are no screenshots.
-export const projects = [
+export const projects: Project[] = [
   {
     title: 'SkillSwap Connect',
     slug: 'skillswap-connect', // page address: /projects/skillswap-connect/
@@ -309,7 +314,7 @@ export const projects = [
 ];
 
 // icon: one of code, ai, database, flask, network, tool (see components/Icon.jsx)
-export const skills = [
+export const skills: SkillGroup[] = [
   { title: 'Programming', icon: 'code', items: ['Python', 'R', 'C++', 'C#', 'Java', 'JavaScript', 'PHP'] },
   { title: 'AI/ML & Data', icon: 'ai', items: ['PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'Data Cleaning', 'EDA', 'Data Visualization', 'SHAP', 'Grad-CAM'] },
   { title: 'Web & Software', icon: 'code', items: ['HTML', 'CSS', 'React', 'Next.js', 'Tailwind CSS', '.NET', 'Windows Forms', 'Java Swing'] },
@@ -318,7 +323,7 @@ export const skills = [
   { title: 'Tools & DevOps', icon: 'tool', items: ['Git', 'GitHub', 'GitHub Actions', 'Vercel', 'VS Code', 'RStudio', 'Jupyter', 'Google Colab', 'Windows', 'Linux'] },
 ];
 
-export const education = [
+export const education: EducationItem[] = [
   {
     period: 'Jan 2023 – Present',
     degree: 'B.Sc in Computer Science and Engineering',
@@ -340,7 +345,7 @@ export const education = [
 ];
 
 // Experience timeline (shown with education in the Experience section).
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
     when: '2026 – Present',
     title: 'Undergraduate ML researcher',
@@ -361,13 +366,13 @@ export const experience = [
   },
 ];
 
-export const achievements = [
+export const achievements: Achievement[] = [
   { title: 'Cisco Networking Academy', note: 'Completed networking training and certification' },
   { title: 'IEEE SPAVe 7.0', note: 'Student Professional Awareness Venture, IEEE AIUB Student Branch' },
   { title: 'Student Member, IEEE AIUB Student Branch', note: '2026 – Present' },
 ];
 
-export const contact = {
+export const contact: Contact = {
   heading: "Let's talk",
   text:
     "I'm looking for internships and entry-level roles in software engineering, machine learning, data science, QA or research. Email is the fastest way to reach me.",

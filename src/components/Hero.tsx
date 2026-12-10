@@ -1,9 +1,10 @@
-import { facts, profile, orbit, results } from '../data/portfolio.js';
-import Icon from './Icon.jsx';
-import { Typer, CountUp, Particles, Tilt } from './HeroFX.jsx';
+import { facts, profile, orbit, results } from '../data/portfolio';
+import Icon from './Icon';
+import { Typer, CountUp, Particles, Tilt } from './HeroFX';
+import { Entrance, StaggerItem, StaggerList } from './motion';
 
 // Places skill chips evenly around a circle (left/top in % of the orbit box).
-function Chips({ items, offset = 0 }) {
+function Chips({ items, offset = 0 }: { items: string[]; offset?: number }) {
   return items.map((t, i) => {
     const a = (i / items.length) * 2 * Math.PI + offset;
     return (
@@ -20,7 +21,7 @@ export default function Hero() {
       <Particles />
       <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-8">
         {/* left: name + typing role */}
-        <div className="hero-in order-2 min-w-0 text-center lg:order-1 lg:text-right">
+        <Entrance delay={0.25} className="order-2 min-w-0 text-center lg:order-1 lg:text-right">
           <p className="font-mono text-sm text-accent">Hi, I&apos;m</p>
           <h1 className="mt-2 text-[2.5rem] font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-[3.8rem]">
             {profile.nameMain} <span className="grad-text">{profile.nameAccent}</span>
@@ -28,10 +29,10 @@ export default function Hero() {
           <p className="font-display mt-4 min-h-[1.6em] text-lg font-semibold sm:text-xl">
             <Typer words={orbit.roles} />
           </p>
-        </div>
+        </Entrance>
 
         {/* centre: photo with spinning ring and orbiting skills */}
-        <div className="order-1 flex justify-center lg:order-2">
+        <Entrance scale className="order-1 flex justify-center lg:order-2">
           <Tilt className="orbit-stage">
             <div className="orbit orbit-outer" aria-hidden="true"><Chips items={orbit.outer} /></div>
             <div className="orbit orbit-inner" aria-hidden="true"><Chips items={orbit.inner} offset={0.4} /></div>
@@ -42,10 +43,10 @@ export default function Hero() {
                    alt={`Portrait of ${profile.name}`} width="720" height="900" fetchPriority="high" decoding="async" />
             </div>
           </Tilt>
-        </div>
+        </Entrance>
 
         {/* right: status, intro, buttons, links */}
-        <div className="hero-in order-3 min-w-0 text-center lg:text-left" style={{ animationDelay: '.15s' }}>
+        <Entrance delay={0.45} className="order-3 min-w-0 text-center lg:text-left">
           <p className="pill"><i aria-hidden="true" />{profile.status}</p>
           <p className="font-display mx-auto mt-5 max-w-md text-[26px] font-bold leading-[1.15] tracking-tight sm:text-[30px] lg:mx-0">
             {profile.headline[0]} <span className="grad-text">{profile.headline[1]}</span> {profile.headline[2]}
@@ -61,7 +62,7 @@ export default function Hero() {
             <a href={`mailto:${profile.email}`} aria-label="Email" className="icon-btn"><Icon name="mail" className="h-[18px] w-[18px]" /></a>
             <span className="ml-1 hidden items-center gap-1.5 text-sm text-muted sm:inline-flex"><Icon name="pin" className="h-4 w-4" />{profile.location}</span>
           </div>
-        </div>
+        </Entrance>
       </div>
 
       {/* results ticker: real numbers from papers and projects */}
@@ -74,15 +75,15 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto mt-10 max-w-site px-4 sm:px-6">
-        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <StaggerList as="dl" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.label} className="card stat flex flex-col p-5">
+            <StaggerItem as="div" key={f.label} className="card stat flex flex-col p-5">
               <dt className="order-2 mt-1 text-sm font-medium text-fg/90">{f.label}</dt>
               <dd className="font-display order-1 text-3xl font-bold tabular-nums sm:text-4xl"><CountUp value={f.value} className="stat-num" /></dd>
               <dd className="order-3 mt-0.5 text-[13px] text-muted">{f.note}</dd>
-            </div>
+            </StaggerItem>
           ))}
-        </dl>
+        </StaggerList>
       </div>
     </section>
   );

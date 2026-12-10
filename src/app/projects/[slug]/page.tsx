@@ -1,8 +1,11 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { projects } from '../../../data/portfolio.js';
-import Gallery from '../../../components/Gallery.jsx';
-import Schema from '../../../components/Schema.jsx';
-import Icon from '../../../components/Icon.jsx';
+
+type Props = { params: Promise<{ slug: string }> };
+import { projects } from '../../../data/portfolio';
+import Gallery from '../../../components/Gallery';
+import Schema from '../../../components/Schema';
+import Icon from '../../../components/Icon';
 
 export const dynamicParams = false;
 
@@ -10,7 +13,7 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProjectPage({ params }) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const i = projects.findIndex((x) => x.slug === slug);
   if (i === -1) notFound();
@@ -41,7 +44,7 @@ export default async function ProjectPage({ params }) {
         </nav>
 
         <div className="mt-6 flex flex-wrap gap-1.5 text-xs">
-          <span className="chip !bg-accent/20 !border-accent/45 font-semibold">{p.kind}</span>
+          <span className="chip bg-accent/20! border-accent/45! font-semibold">{p.kind}</span>
           {p.tech.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
         <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl"><span className="h-accent">{p.title}</span></h1>
@@ -49,14 +52,14 @@ export default async function ProjectPage({ params }) {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
           <div className="min-w-0">
-            {p.shots.length > 0 ? <Gallery project={p} /> : <Schema tables={p.schema} />}
+            {p.shots.length > 0 ? <Gallery project={p} /> : <Schema tables={p.schema ?? []} />}
           </div>
           <aside className="card h-fit p-6">
             <h2 className="text-lg font-semibold">Highlights</h2>
             <ul className="mt-4 space-y-2.5 text-[15px] text-fg/85">
               {p.highlights.map((h) => (
                 <li key={h} className="flex gap-2.5">
-                  <span className="mt-[.55em] h-1.5 w-1.5 flex-none rounded-full bg-gradient-to-br from-accent to-accent2" aria-hidden="true" />{h}
+                  <span className="mt-[.55em] h-1.5 w-1.5 flex-none rounded-full bg-linear-to-br from-accent to-accent2" aria-hidden="true" />{h}
                 </li>
               ))}
             </ul>

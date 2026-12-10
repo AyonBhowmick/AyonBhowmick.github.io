@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { shotUrl } from '../lib/shots.js';
-import Lightbox from './Lightbox.jsx';
-import Icon from './Icon.jsx';
+import type { Project } from '../data/types';
+import { shotUrl } from '../lib/shots';
+import Lightbox from './Lightbox';
+import Icon from './Icon';
 
 // All screenshots of one project as a grid; clicking one opens the full-screen viewer.
-export default function Gallery({ project }) {
-  const [index, setIndex] = useState(null);
+export default function Gallery({ project }: { project: Project }) {
+  const [index, setIndex] = useState<number | null>(null);
   return (
     <>
       <ul className="grid gap-4 sm:grid-cols-2">

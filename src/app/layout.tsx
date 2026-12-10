@@ -1,14 +1,17 @@
+import type { ReactNode } from 'react';
+import type { Metadata, Viewport } from 'next';
 import '../index.css';
-import { profile, site } from '../data/portfolio.js';
-import Header from '../components/Header.jsx';
-import Footer from '../components/Footer.jsx';
-import Analytics from '../components/Analytics.jsx';
-import ScrollFX from '../components/ScrollFX.jsx';
+import { profile, site } from '../data/portfolio';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import Analytics from '../components/Analytics';
+import ScrollFX from '../components/ScrollFX';
+import { MotionProvider } from '../components/motion';
 
 const description =
   'Ayon Kumar Bhowmick Ovi: CSE student at AIUB (CGPA 3.71) building software and doing explainable machine-learning research, with 3 conference papers (1 published, 2 accepted) and 9 projects in software, data science and deep learning.';
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${profile.name} | Software & ML Research Portfolio`, template: `%s | ${profile.name}` },
   description,
@@ -23,7 +26,7 @@ export const metadata = {
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f8f6fc' },
     { media: '(prefers-color-scheme: dark)', color: '#0e0c16' },
@@ -47,19 +50,21 @@ const person = {
   sameAs: [profile.github, profile.linkedin],
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <MotionProvider>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <ScrollFX />
         <Analytics />
+        </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

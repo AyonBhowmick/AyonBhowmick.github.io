@@ -1,11 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { inPreparation, publications, researchInterests, underReview } from '../data/portfolio.js';
-import Section from './Section.jsx';
-import Icon from './Icon.jsx';
+import { inPreparation, publications, researchInterests, underReview } from '../data/portfolio';
+import Section from './Section';
+import Icon, { type IconName } from './Icon';
+import { StaggerList, staggerChild } from './motion';
+import { m } from 'motion/react';
+import type { Publication, ResearchField, WorkInProgress } from '../data/types';
 
-function Authors({ list, me }) {
+function Authors({ list, me }: { list: string[]; me: string }) {
   return list.map((a, i) => (
     <span key={a}>
       {a === me ? <strong className="font-semibold text-fg">{a}</strong> : a}
@@ -14,13 +17,13 @@ function Authors({ list, me }) {
   ));
 }
 
-function citation(p) {
+function citation(p: Publication) {
   const a = p.authors;
   const authors = a.length > 1 ? `${a.slice(0, -1).join(', ')}, and ${a[a.length - 1]}` : a[0];
   return `${authors}, "${p.title}," ${p.venue}, ${p.place}${p.doi ? `, doi: ${p.doi}` : ''}.`;
 }
 
-function CopyCitation({ paper }) {
+function CopyCitation({ paper }: { paper: Publication }) {
   const [done, setDone] = useState(false);
   async function copy() {
     try {
@@ -30,17 +33,17 @@ function CopyCitation({ paper }) {
     } catch (e) { /* clipboard blocked: the citation is still on the page */ }
   }
   return (
-    <button type="button" onClick={copy} className="btn btn-ghost !px-4 !py-2.5 !text-[13px]">
+    <button type="button" onClick={copy} className="btn btn-ghost px-4! py-2.5! text-[13px]!">
       <Icon name={done ? 'check' : 'copy'} className="h-4 w-4" /> {done ? 'Copied' : 'Copy citation'}
     </button>
   );
 }
 
-const FIELD_ICON = { Energy: 'bolt', Finance: 'coins', Health: 'heart' };
+const FIELD_ICON: Record<ResearchField, IconName> = { Energy: 'bolt', Finance: 'coins', Health: 'heart' };
 
-function Paper({ paper, n }) {
+function Paper({ paper, n }: { paper: Publication; n: number }) {
   return (
-    <li className="card card-hover paper grid gap-6 p-6 sm:p-7 md:grid-cols-[150px_minmax(0,1fr)]">
+    <m.li variants={staggerChild} className="card card-hover paper grid gap-6 p-6 sm:p-7 md:grid-cols-[150px_minmax(0,1fr)]">
       <div className="paper-field">
         <span className="paper-icon"><Icon name={FIELD_ICON[paper.field] || 'ai'} className="h-6 w-6" /></span>
         <p className="font-display mt-3 text-xl font-bold">{paper.field}</p>
@@ -62,18 +65,18 @@ function Paper({ paper, n }) {
       {paper.doi && <p className="font-mono mt-2 break-all text-xs text-muted">doi: {paper.doi}</p>}
       <div className="mt-5 flex flex-wrap gap-2.5">
         {paper.doi && (
-          <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener" className="btn btn-primary !px-4 !py-2.5 !text-[13px]">
+          <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener" className="btn btn-primary px-4! py-2.5! text-[13px]!">
             Read on IEEE Xplore <Icon name="external" className="h-4 w-4" />
           </a>
         )}
         <CopyCitation paper={paper} />
       </div>
       </div>
-    </li>
+    </m.li>
   );
 }
 
-function WorkList({ title, status, items }) {
+function WorkList({ title, status, items }: { title: string; status: 'review' | 'prep'; items: WorkInProgress[] }) {
   return (
     <div className="card p-6 sm:p-7">
       <h3 className="flex items-center gap-2 text-base font-semibold">
@@ -101,14 +104,14 @@ export default function Research() {
         <div><dt>Conference papers</dt><dd>{publications.length}</dd></div>
         <div><dt>Published (IEEE)</dt><dd>{publications.filter((p) => p.status === 'published').length}</dd></div>
         <div><dt>Accepted</dt><dd>{publications.filter((p) => p.status === 'accepted').length}</dd></div>
-        <div><dt>Fields</dt><dd className="!text-lg">{Array.from(new Set(publications.map((p) => p.field))).join(' · ')}</dd></div>
+        <div><dt>Fields</dt><dd className="text-lg!">{Array.from(new Set(publications.map((p) => p.field))).join(' · ')}</dd></div>
       </dl>
       <div className="mt-6 flex flex-wrap gap-2">
         {researchInterests.map((r) => <span key={r} className="chip">{r}</span>)}
       </div>
-      <ol className="mt-8 space-y-4">
+      <StaggerList as="ol" className="mt-8 space-y-4">
         {publications.map((p, i) => <Paper key={p.title} paper={p} n={i + 1} />)}
-      </ol>
+      </StaggerList>
       <div className={`mt-4 grid items-start gap-4 ${underReview.length && inPreparation.length ? 'lg:grid-cols-[1.6fr_1fr]' : ''}`}>
         {underReview.length > 0 && <WorkList title="Under peer review" status="review" items={underReview} />}
         {inPreparation.length > 0 && <WorkList title="In preparation" status="prep" items={inPreparation} />}

@@ -1,6 +1,6 @@
-import { about } from '../data/portfolio.js';
-import Section from './Section.jsx';
-import Icon from './Icon.jsx';
+import { about } from '../data/portfolio';
+import Section from './Section';
+import Icon from './Icon';
 
 export default function About() {
   return (

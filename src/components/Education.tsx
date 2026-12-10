@@ -1,20 +1,23 @@
-import { achievements, education, experience } from '../data/portfolio.js';
-import Section from './Section.jsx';
+import { achievements, education, experience } from '../data/portfolio';
+import Section from './Section';
+import { StaggerItem, StaggerList } from './motion';
 
-function Timeline({ items }) {
+type Entry = { when: string; title: string; org: string; text?: string; result?: string };
+
+function Timeline({ items }: { items: Entry[] }) {
   return (
-    <ol className="timeline space-y-9 pl-8">
+    <StaggerList as="ol" className="timeline space-y-9 pl-8">
       {items.map((e) => (
-        <li key={e.title} className="relative">
+        <StaggerItem key={e.title} className="relative">
           <span className="timeline-dot" aria-hidden="true" />
           <p className="font-mono text-xs text-accent2">{e.when}</p>
           <h4 className="mt-1 text-lg font-semibold">{e.title}</h4>
           <p className="text-[15px] font-medium text-fg/80">{e.org}</p>
           {e.text && <p className="mt-2 max-w-prose text-[14.5px] leading-relaxed text-muted">{e.text}</p>}
           {e.result && <p className="mt-2 inline-block rounded-lg bg-accent/10 px-3 py-1 text-sm font-semibold tabular-nums">{e.result}</p>}
-        </li>
+        </StaggerItem>
       ))}
-    </ol>
+    </StaggerList>
   );
 }
 
@@ -33,14 +36,14 @@ export default function Education() {
           <Timeline items={edu} />
         </div>
       </div>
-      <div className="mt-12 grid gap-4 sm:grid-cols-3">
+      <StaggerList as="div" className="mt-12 grid gap-4 sm:grid-cols-3">
         {achievements.map((a) => (
-          <div key={a.title} className="card p-5">
+          <StaggerItem as="div" key={a.title} className="card p-5">
             <p className="font-semibold">{a.title}</p>
             <p className="mt-1 text-sm text-muted">{a.note}</p>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerList>
     </Section>
   );
 }

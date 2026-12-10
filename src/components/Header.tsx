@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { navLinks, profile } from '../data/portfolio.js';
-import Icon from './Icon.jsx';
+import { navLinks, profile } from '../data/portfolio';
+import Icon from './Icon';
 
 const KEY = 'ayon-theme';
 
@@ -17,8 +17,8 @@ function toggleTheme() {
 
 // Highlights the nav link of the section on screen. Uses IntersectionObserver,
 // so nothing runs on every scroll event.
-function useActiveSection(ids) {
-  const [active, setActive] = useState(null);
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
     const io = new IntersectionObserver(
@@ -39,7 +39,7 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
@@ -61,8 +61,8 @@ export default function Header() {
         </ul>
 
         <div className="flex flex-none items-center gap-2">
-          <a href={profile.cv} target="_blank" rel="noopener" className="btn btn-ghost hidden !px-4 !py-2.5 lg:inline-flex">Resume</a>
-          <a href="/#message" className="btn btn-primary hidden !px-4 !py-2.5 sm:inline-flex">Hire me</a>
+          <a href={profile.cv} target="_blank" rel="noopener" className="btn btn-ghost hidden px-4! py-2.5! lg:inline-flex">Resume</a>
+          <a href="/#message" className="btn btn-primary hidden px-4! py-2.5! sm:inline-flex">Hire me</a>
           <button type="button" onClick={toggleTheme} className="icon-btn" aria-label="Switch between light and dark theme">
             <span className="icon-moon"><Icon name="moon" className="h-[18px] w-[18px]" /></span>
             <span className="icon-sun"><Icon name="sun" className="h-[18px] w-[18px]" /></span>

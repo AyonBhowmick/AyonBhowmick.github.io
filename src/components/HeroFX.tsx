@@ -2,16 +2,17 @@
 
 // Small client-side effects for the hero. The server HTML already shows the final
 // text and numbers, so search engines and visitors with reduced motion see everything.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Types each word, pauses, deletes it, then moves to the next one.
-export function Typer({ words }) {
+export function Typer({ words }: { words: string[] }) {
   const [text, setText] = useState(words[0]);
   useEffect(() => {
     if (reduced()) return;
-    let wi = 0, ci = words[0].length, del = true, timer;
+    let wi = 0, ci = words[0].length, del = true;
+    let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       const w = words[wi];
       if (!del && ci < w.length) { ci++; timer = setTimeout(tick, 70); }
@@ -27,14 +28,15 @@ export function Typer({ words }) {
 }
 
 // Counts a number up from 0 when the page loads. Non-numbers (like "IEEE") stay as they are.
-export function CountUp({ value, className }) {
+export function CountUp({ value, className }: { value: string; className?: string }) {
   const [shown, setShown] = useState(value);
   useEffect(() => {
     if (!/^\d+(\.\d+)?$/.test(value) || reduced()) return;
     const n = parseFloat(value);
     const dec = (value.split('.')[1] || '').length;
-    let raf, start;
-    const step = (t) => {
+    let raf = 0;
+    let start: number | undefined;
+    const step = (t: number) => {
       start ??= t;
       const k = Math.min(1, (t - start) / 1300);
       setShown((n * (1 - (1 - k) ** 3)).toFixed(dec));
@@ -48,12 +50,12 @@ export function CountUp({ value, className }) {
 }
 
 // Tilts the photo in 3D towards the mouse.
-export function Tilt({ className, children }) {
-  const ref = useRef(null);
+export function Tilt({ className, children }: { className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced() || !window.matchMedia('(pointer: fine)').matches) return;
-    const move = (e) => {
+    const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       el.style.setProperty('--rx', `${-y * 18}deg`);
@@ -70,13 +72,15 @@ export function Tilt({ className, children }) {
 // Drifting dots joined by faint lines; they move away from the mouse.
 // Pauses when the hero is off screen or the tab is hidden, to save battery.
 export function Particles() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
     if (!cv || reduced()) return;
     const cx = cv.getContext('2d');
     const host = cv.parentElement;
-    let W = 0, H = 0, pts = [], raf = 0, visible = true, mx = -999, my = -999;
+    if (!cx || !host) return;
+    type Pt = { x: number; y: number; vx: number; vy: number };
+    let W = 0, H = 0, pts: Pt[] = [], raf = 0, visible = true, mx = -999, my = -999;
     const color = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().split(/\s+/).join(',');
     let rgb = color();
     const size = () => {
@@ -105,7 +109,7 @@ export function Particles() {
       raf = visible && !document.hidden ? requestAnimationFrame(draw) : 0;
     };
     const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw); };
-    const move = (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+    const move = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); });
     const ro = new ResizeObserver(size);
     const theme = new MutationObserver(() => { rgb = color(); });
