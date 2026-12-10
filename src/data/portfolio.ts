@@ -192,26 +192,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Hockey Win Percentage Prediction',
-    slug: 'hockey-win-percentage-prediction', // page address: /projects/hockey-win-percentage-prediction/
-    kind: 'Data science',
-    category: 'ML & Data',
-    featured: true,
-    metric: { value: '0.984', label: 'R² with Random Forest' },
-    tech: ['R', 'rvest', 'ggplot2', 'caret', 'Random Forest'],
-    description:
-      'Scraped 582 hockey team-season records (1990–2011) from the web and predicted each team\'s win percentage with regression models in R.',
-    highlights: ['Web scraping with rvest across 6 pages', 'Correlation, outlier and distribution analysis', 'Random Forest R² = 0.984 vs Linear Regression 0.969'],
-    repo: 'https://github.com/AyonBhowmick/Hockey_Win_Percentage_Prediction',
-    shots: [
-      { src: 'hockey-1', alt: 'Random Forest: actual vs predicted', w: 800, h: 500 },
-      { src: 'hockey-2', alt: 'Correlation heatmap', w: 800, h: 689, contain: true },
-      { src: 'hockey-3', alt: 'Goal difference vs win percentage', w: 800, h: 500 },
-      { src: 'hockey-4', alt: 'Random Forest feature importance', w: 800, h: 622, contain: true },
-      { src: 'hockey-5', alt: 'R² comparison of the two models', w: 800, h: 500 },
-    ],
-  },
-  {
     title: 'Rice Seed Classification with CNNs',
     slug: 'rice-seed-cnn', // page address: /projects/rice-seed-cnn/
     kind: 'Deep learning',
@@ -309,6 +289,25 @@ export const projects: Project[] = [
       { src: 'virus-2', alt: 'Level 2, night', w: 413, h: 409, contain: true },
       { src: 'virus-3', alt: 'Level 3, winter', w: 389, h: 385, contain: true },
       { src: 'virus-4', alt: 'Level 4, rain', w: 435, h: 433, contain: true },
+    ],
+  },
+  {
+    title: 'Hockey Win Percentage Prediction',
+    slug: 'hockey-win-percentage-prediction', // page address: /projects/hockey-win-percentage-prediction/
+    kind: 'Data science',
+    category: 'ML & Data',
+    metric: { value: '0.984', label: 'R² with Random Forest' },
+    tech: ['R', 'rvest', 'ggplot2', 'caret', 'Random Forest'],
+    description:
+      'Scraped 582 hockey team-season records (1990–2011) from the web and predicted each team\'s win percentage with regression models in R.',
+    highlights: ['Web scraping with rvest across 6 pages', 'Correlation, outlier and distribution analysis', 'Random Forest R² = 0.984 vs Linear Regression 0.969'],
+    repo: 'https://github.com/AyonBhowmick/Hockey_Win_Percentage_Prediction',
+    shots: [
+      { src: 'hockey-1', alt: 'Random Forest: actual vs predicted', w: 800, h: 500 },
+      { src: 'hockey-2', alt: 'Correlation heatmap', w: 800, h: 689, contain: true },
+      { src: 'hockey-3', alt: 'Goal difference vs win percentage', w: 800, h: 500 },
+      { src: 'hockey-4', alt: 'Random Forest feature importance', w: 800, h: 622, contain: true },
+      { src: 'hockey-5', alt: 'R² comparison of the two models', w: 800, h: 500 },
     ],
   },
 ];
