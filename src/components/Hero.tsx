@@ -1,16 +1,16 @@
 import { facts, profile, orbit, results } from '../data/portfolio';
 import Icon from './Icon';
 import { Typer, CountUp, Particles, Tilt } from './HeroFX';
-import { Entrance, StaggerItem, StaggerList } from './motion';
+import { BurstChip, Entrance, FadeIn, PopIn, StaggerItem, StaggerList } from './motion';
 
 // Places skill chips evenly around a circle (left/top in % of the orbit box).
-function Chips({ items, offset = 0 }: { items: string[]; offset?: number }) {
+function Chips({ items, offset = 0, delay = 0 }: { items: string[]; offset?: number; delay?: number }) {
   return items.map((t, i) => {
     const a = (i / items.length) * 2 * Math.PI + offset;
     return (
-      <span key={t} className="orbit-chip" style={{ left: `${50 + Math.cos(a) * 50}%`, top: `${50 + Math.sin(a) * 50}%` }}>
+      <BurstChip key={t} left={`${50 + Math.cos(a) * 50}%`} top={`${50 + Math.sin(a) * 50}%`} delay={delay + i * 0.05}>
         <span>{t}</span>
-      </span>
+      </BurstChip>
     );
   });
 }
@@ -32,18 +32,18 @@ export default function Hero() {
         </Entrance>
 
         {/* centre: photo with spinning ring and orbiting skills */}
-        <Entrance scale className="order-1 flex justify-center lg:order-2">
+        <div className="order-1 flex justify-center lg:order-2">
           <Tilt className="orbit-stage">
-            <div className="orbit orbit-outer" aria-hidden="true"><Chips items={orbit.outer} /></div>
-            <div className="orbit orbit-inner" aria-hidden="true"><Chips items={orbit.inner} offset={0.4} /></div>
-            <div className="orbit-ring" aria-hidden="true" />
-            <div className="orbit-photo">
+            <FadeIn className="orbit orbit-outer" delay={0.45}><Chips items={orbit.outer} delay={0.6} /></FadeIn>
+            <FadeIn className="orbit orbit-inner" delay={0.35}><Chips items={orbit.inner} offset={0.4} delay={0.45} /></FadeIn>
+            <FadeIn className="orbit-ring" delay={0.2} />
+            <PopIn className="orbit-photo">
               <img src="/img/profile.webp" srcSet="/img/profile-480.webp 480w, /img/profile.webp 720w"
                    sizes="(min-width: 1024px) 240px, 200px"
                    alt={`Portrait of ${profile.name}`} width="720" height="900" fetchPriority="high" decoding="async" />
-            </div>
+            </PopIn>
           </Tilt>
-        </Entrance>
+        </div>
 
         {/* right: status, intro, buttons, links */}
         <Entrance delay={0.45} className="order-3 min-w-0 text-center lg:text-left">

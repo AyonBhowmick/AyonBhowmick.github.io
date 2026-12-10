@@ -3,7 +3,7 @@
 // Motion (Framer Motion) setup and small helpers used across the page.
 // LazyMotion loads only the animation features we use, and MotionConfig
 // turns movement off for visitors who ask their system for reduced motion.
-import { LazyMotion, MotionConfig, domMax, m, type Variants } from 'motion/react';
+import { LazyMotion, MotionConfig, domMax, m, useReducedMotion, type Variants } from 'motion/react';
 import type { CSSProperties, ReactNode } from 'react';
 
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -67,5 +67,53 @@ export function Entrance({ children, className, delay = 0, scale = false, style 
            transition={scale ? { type: 'spring', stiffness: 120, damping: 16, delay } : { duration: 0.8, ease: EASE, delay }}>
       {children}
     </m.div>
+  );
+}
+
+/** Hero photo entrance: spins in from small, overshoots a little and lands (plays once). */
+export function SpinIn({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <m.div className={className}
+           initial={{ opacity: 0, rotate: -140, scale: 0.3 }}
+           animate={{ opacity: 1, rotate: 0, scale: 1 }}
+           transition={{ type: 'spring', stiffness: 120, damping: 11, mass: 0.9, delay: 0.1 }}>
+      {children}
+    </m.div>
+  );
+}
+
+/** Fades an element in after `delay` seconds (plays once). Keeps the element's own classes. */
+export function FadeIn({ children, className, delay = 0 }: { children?: ReactNode; className?: string; delay?: number }) {
+  return (
+    <m.div className={className} aria-hidden="true"
+           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, ease: EASE, delay }}>
+      {children}
+    </m.div>
+  );
+}
+
+/** Hero photo entrance: bounces in from nothing (plays once). */
+export function PopIn({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <m.div className={className}
+           initial={{ opacity: 0, scale: 0 }}
+           animate={{ opacity: 1, scale: 1 }}
+           transition={{ type: 'spring', stiffness: 260, damping: 13, delay: 0.1 }}>
+      {children}
+    </m.div>
+  );
+}
+
+/** A skill chip that shoots out from the centre of its orbit to its place (plays once). */
+export function BurstChip({ children, left, top, delay = 0 }: { children: ReactNode; left: string; top: string; delay?: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <m.span className="orbit-chip"
+            initial={reduced ? false : { left: '50%', top: '50%', opacity: 0 }}
+            animate={{ left, top, opacity: 1 }}
+            style={{ left, top }}
+            transition={{ type: 'spring', stiffness: 170, damping: 15, delay }}>
+      {children}
+    </m.span>
   );
 }
