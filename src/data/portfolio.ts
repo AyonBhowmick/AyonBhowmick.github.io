@@ -238,6 +238,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: 'Virus Invaders',
+    slug: 'virus-invaders', // page address: /projects/virus-invaders/
+    kind: 'Game',
+    category: 'Game',
+    tech: ['C++', 'OpenGL', 'GLUT'],
+    description:
+      'A 2D game where the player fights viruses and collects vaccines across five levels with changing weather.',
+    highlights: ['Collision detection', 'Health and score tracking', 'Five progressive levels'],
+    repo: 'https://github.com/AyonBhowmick/VIRUS_INVADERS',
+    video: 'https://www.youtube.com/watch?v=ndcEep8XbRQ', // gameplay video (optional field)
+    shots: [
+      { src: 'virus-1', alt: 'Level 1, sunny', w: 456, h: 450, contain: true },
+      { src: 'virus-2', alt: 'Level 2, night', w: 413, h: 409, contain: true },
+      { src: 'virus-3', alt: 'Level 3, winter', w: 389, h: 385, contain: true },
+      { src: 'virus-4', alt: 'Level 4, rain', w: 435, h: 433, contain: true },
+    ],
+  },
+  {
     title: 'Loan Approval Data Analysis',
     slug: 'loan-approval-data-analysis', // page address: /projects/loan-approval-data-analysis/
     kind: 'Data analysis',
@@ -271,24 +289,6 @@ export const projects: Project[] = [
       { src: 'cnn-2', alt: 'Accuracy and loss curves', w: 800, h: 529, contain: true },
       { src: 'cnn-1', alt: 'Training images with and without augmentation', w: 800, h: 308, contain: true },
       { src: 'cnn-3', alt: 'Confusion matrices of both models', w: 800, h: 332, contain: true },
-    ],
-  },
-  {
-    title: 'Virus Invaders',
-    slug: 'virus-invaders', // page address: /projects/virus-invaders/
-    kind: 'Game',
-    category: 'Game',
-    tech: ['C++', 'OpenGL', 'GLUT'],
-    description:
-      'A 2D game where the player fights viruses and collects vaccines across five levels with changing weather.',
-    highlights: ['Collision detection', 'Health and score tracking', 'Five progressive levels'],
-    repo: 'https://github.com/AyonBhowmick/VIRUS_INVADERS',
-    video: 'https://www.youtube.com/watch?v=ndcEep8XbRQ', // gameplay video (optional field)
-    shots: [
-      { src: 'virus-1', alt: 'Level 1, sunny', w: 456, h: 450, contain: true },
-      { src: 'virus-2', alt: 'Level 2, night', w: 413, h: 409, contain: true },
-      { src: 'virus-3', alt: 'Level 3, winter', w: 389, h: 385, contain: true },
-      { src: 'virus-4', alt: 'Level 4, rain', w: 435, h: 433, contain: true },
     ],
   },
   {
