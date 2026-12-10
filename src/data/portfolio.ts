@@ -192,25 +192,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Loan Approval Data Analysis',
-    slug: 'loan-approval-data-analysis', // page address: /projects/loan-approval-data-analysis/
-    kind: 'Data analysis',
-    category: 'ML & Data',
-    metric: { value: '4,269', label: 'applications cleaned' },
-    tech: ['R', 'tidyverse', 'ggplot2', 'caret'],
-    description:
-      'Messy loan data made approval decisions hard to analyse. I built an R pipeline that cleans, transforms and balances 4,269 applications without data leakage, then used statistics and charts to find what drives approval.',
-    highlights: ['Missing values, duplicates, outliers and class imbalance handled', 'CIBIL score is the strongest factor (median 710 vs 430)', 'Income and education barely change approval'],
-    repo: 'https://github.com/AyonBhowmick/Loan_Approval_Data_Analysis',
-    shots: [
-      { src: 'loan-1', alt: 'Income vs loan amount', w: 800, h: 466 },
-      { src: 'loan-2', alt: 'CIBIL score by loan status', w: 506, h: 547, contain: true },
-      { src: 'loan-3', alt: 'Data preparation workflow', w: 800, h: 113, contain: true },
-      { src: 'loan-4', alt: 'Approved vs rejected applications', w: 506, h: 547, contain: true },
-      { src: 'loan-5', alt: 'Income density', w: 800, h: 466 },
-    ],
-  },
-  {
     title: 'Café Shop Management System',
     slug: 'cafe-shop-management-system', // page address: /projects/cafe-shop-management-system/
     kind: 'Desktop app',
@@ -254,6 +235,25 @@ export const projects: Project[] = [
       { src: 'ums-1', alt: 'Main screen', w: 800, h: 444 },
       { src: 'ums-2', alt: 'Login screen', w: 592, h: 312, contain: true },
       { src: 'ums-3', alt: 'Welcome screen', w: 715, h: 616, contain: true },
+    ],
+  },
+  {
+    title: 'Loan Approval Data Analysis',
+    slug: 'loan-approval-data-analysis', // page address: /projects/loan-approval-data-analysis/
+    kind: 'Data analysis',
+    category: 'ML & Data',
+    metric: { value: '4,269', label: 'applications cleaned' },
+    tech: ['R', 'tidyverse', 'ggplot2', 'caret'],
+    description:
+      'Messy loan data made approval decisions hard to analyse. I built an R pipeline that cleans, transforms and balances 4,269 applications without data leakage, then used statistics and charts to find what drives approval.',
+    highlights: ['Missing values, duplicates, outliers and class imbalance handled', 'CIBIL score is the strongest factor (median 710 vs 430)', 'Income and education barely change approval'],
+    repo: 'https://github.com/AyonBhowmick/Loan_Approval_Data_Analysis',
+    shots: [
+      { src: 'loan-1', alt: 'Income vs loan amount', w: 800, h: 466 },
+      { src: 'loan-2', alt: 'CIBIL score by loan status', w: 506, h: 547, contain: true },
+      { src: 'loan-3', alt: 'Data preparation workflow', w: 800, h: 113, contain: true },
+      { src: 'loan-4', alt: 'Approved vs rejected applications', w: 506, h: 547, contain: true },
+      { src: 'loan-5', alt: 'Income density', w: 800, h: 466 },
     ],
   },
   {
