@@ -69,3 +69,25 @@ export function Entrance({ children, className, delay = 0, scale = false, style 
     </m.div>
   );
 }
+
+/** Hero photo entrance: spins in from small, overshoots a little and lands (plays once). */
+export function SpinIn({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <m.div className={className}
+           initial={{ opacity: 0, rotate: -140, scale: 0.3 }}
+           animate={{ opacity: 1, rotate: 0, scale: 1 }}
+           transition={{ type: 'spring', stiffness: 120, damping: 11, mass: 0.9, delay: 0.1 }}>
+      {children}
+    </m.div>
+  );
+}
+
+/** Fades an element in after `delay` seconds (plays once). Keeps the element's own classes. */
+export function FadeIn({ children, className, delay = 0 }: { children?: ReactNode; className?: string; delay?: number }) {
+  return (
+    <m.div className={className} aria-hidden="true"
+           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, ease: EASE, delay }}>
+      {children}
+    </m.div>
+  );
+}
