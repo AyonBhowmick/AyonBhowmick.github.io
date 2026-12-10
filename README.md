@@ -10,7 +10,7 @@ Pages: the home page plus one page per project at `/projects/<slug>/`.
 ## How to update
 | What | Where |
 |---|---|
-| Any text: projects, papers, skills, education | `src/data/portfolio.js` |
+| Any text: projects, papers, skills, education | `src/data/portfolio.ts` |
 | CV (the Download button) | replace `public/assets/Ayon_CV.pdf` |
 | Profile photo | `public/img/profile.webp` (720×900) and `profile-480.webp` |
 | Project screenshots | `public/img/projects/<name>.webp` (≤1600 px wide) plus `<name>-sm.webp` (800 px wide), then add them to that project's `shots` list |
@@ -27,11 +27,11 @@ Vercel and GitHub Pages both rebuild automatically within a couple of minutes.
 
 ## Structure
 ```
-src/app/layout.jsx            ← shared layout: SEO tags, theme, header, footer
-src/app/page.jsx              ← home page (all sections)
+src/app/layout.tsx            ← shared layout: SEO tags, theme, header, footer
+src/app/page.tsx              ← home page (all sections)
 src/app/projects/[slug]/      ← one page per project (built for every project in the data file)
 src/app/sitemap.js            ← sitemap.xml for Google
-src/data/portfolio.js         ← ALL the content
+src/data/portfolio.ts         ← ALL the content
 src/components/               ← one file per section
 public/                       ← images, CV, robots.txt
 next.config.mjs               ← static export settings
