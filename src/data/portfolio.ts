@@ -192,6 +192,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: 'Virus Invaders',
+    slug: 'virus-invaders', // page address: /projects/virus-invaders/
+    kind: 'Game',
+    category: 'Game',
+    tech: ['C++', 'OpenGL', 'GLUT'],
+    description:
+      'A 2D game where the player fights viruses and collects vaccines across five levels with changing weather.',
+    highlights: ['Collision detection', 'Health and score tracking', 'Five progressive levels'],
+    repo: 'https://github.com/AyonBhowmick/VIRUS_INVADERS',
+    video: 'https://www.youtube.com/watch?v=ndcEep8XbRQ', // gameplay video (optional field)
+    play: '/play/virus-invaders/', // playable in the browser (optional field)
+    shots: [
+      { src: 'virus-1', alt: 'Level 1, sunny', w: 456, h: 450, contain: true },
+      { src: 'virus-2', alt: 'Level 2, night', w: 413, h: 409, contain: true },
+      { src: 'virus-3', alt: 'Level 3, winter', w: 389, h: 385, contain: true },
+      { src: 'virus-4', alt: 'Level 4, rain', w: 435, h: 433, contain: true },
+    ],
+  },
+  {
     title: 'Café Shop Management System',
     slug: 'cafe-shop-management-system', // page address: /projects/cafe-shop-management-system/
     kind: 'Desktop app',
@@ -235,24 +254,6 @@ export const projects: Project[] = [
       { src: 'ums-1', alt: 'Main screen', w: 800, h: 444 },
       { src: 'ums-2', alt: 'Login screen', w: 592, h: 312, contain: true },
       { src: 'ums-3', alt: 'Welcome screen', w: 715, h: 616, contain: true },
-    ],
-  },
-  {
-    title: 'Virus Invaders',
-    slug: 'virus-invaders', // page address: /projects/virus-invaders/
-    kind: 'Game',
-    category: 'Game',
-    tech: ['C++', 'OpenGL', 'GLUT'],
-    description:
-      'A 2D game where the player fights viruses and collects vaccines across five levels with changing weather.',
-    highlights: ['Collision detection', 'Health and score tracking', 'Five progressive levels'],
-    repo: 'https://github.com/AyonBhowmick/VIRUS_INVADERS',
-    video: 'https://www.youtube.com/watch?v=ndcEep8XbRQ', // gameplay video (optional field)
-    shots: [
-      { src: 'virus-1', alt: 'Level 1, sunny', w: 456, h: 450, contain: true },
-      { src: 'virus-2', alt: 'Level 2, night', w: 413, h: 409, contain: true },
-      { src: 'virus-3', alt: 'Level 3, winter', w: 389, h: 385, contain: true },
-      { src: 'virus-4', alt: 'Level 4, rain', w: 435, h: 433, contain: true },
     ],
   },
   {

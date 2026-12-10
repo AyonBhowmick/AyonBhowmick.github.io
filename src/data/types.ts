@@ -63,6 +63,8 @@ export interface Project {
   repo?: string;
   demo?: string;
   video?: string;
+  /** Link to a version people can play in the browser. */
+  play?: string;
   schema?: string[];
   shots: Shot[];
 }

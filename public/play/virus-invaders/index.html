@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play Virus Invaders | Ayon Kumar Bhowmick Ovi</title>
+<meta name="description" content="Play Virus Invaders in your browser: a 2D C++/OpenGL game compiled to WebAssembly. Spray the viruses, collect vaccines, survive 5 levels.">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { color-scheme: dark; --bg: #0e0c16; --panel: #1a1726; --line: #ffffff22; --fg: #ece9f6; --muted: #a39dbb; --accent: #a78bfa; --accent2: #f472b6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 14px 12px 24px; gap: 12px; }
+  header { width: min(100%, 820px); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  a { color: var(--fg); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 600 13.5px/1 inherit; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  h1 { margin: 0; font-size: 17px; }
+  .stage { position: relative; width: min(100%, 82svh, 800px); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px #a78bfa66; background: #000; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #text { pointer-events: none; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+  .help { width: min(100%, 820px); color: var(--muted); font-size: 13.5px; text-align: center; margin: 0; }
+  kbd { font: 600 12px ui-monospace, monospace; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; color: var(--fg); }
+  .pad { display: none; width: min(100%, 520px); justify-content: space-between; align-items: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .pad button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 14px; font-size: 22px; touch-action: none; }
+  .pad button:active, .pad button.on { background: #a78bfa44; }
+  .up { grid-area: 1 / 2; } .left { grid-area: 2 / 1; } .right { grid-area: 2 / 3; } .down { grid-area: 3 / 2; }
+  .spray { width: 116px; height: 116px; border-radius: 50% !important; font: 700 16px inherit !important; background: linear-gradient(135deg, var(--accent), var(--accent2)) !important; color: #120d1f !important; }
+  @media (pointer: coarse) { .pad { display: flex; } .keys { display: none; } }
+  footer { color: var(--muted); font-size: 12.5px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <a class="btn" href="/projects/virus-invaders/">← Back</a>
+  <h1>Virus Invaders</h1>
+  <button class="btn" id="mute" type="button" aria-pressed="false">🔊 Sound on</button>
+</header>
+
+<div class="stage">
+  <canvas id="canvas" width="800" height="800" tabindex="-1" aria-label="Virus Invaders game"></canvas>
+  <canvas id="text" width="800" height="800" aria-hidden="true"></canvas>
+  <p id="loading">Loading game…</p>
+</div>
+
+<p class="help keys"><kbd>Space</kbd> continue / spray · <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move along the paths · <kbd>Enter</kbd> high scores · <kbd>R</kbd> restart</p>
+
+<div class="pad" aria-label="Touch controls">
+  <div class="dpad">
+    <button class="up" data-key="38" aria-label="Up">▲</button>
+    <button class="left" data-key="37" aria-label="Left">◀</button>
+    <button class="right" data-key="39" aria-label="Right">▶</button>
+    <button class="down" data-key="40" aria-label="Down">▼</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+    <button class="spray" data-key="32" data-hold="1" aria-label="Spray / continue">SPRAY</button>
+    <div style="display:flex;gap:6px">
+      <button data-key="13" style="font-size:12px;padding:6px 10px">Enter</button>
+      <button data-key="82" style="font-size:12px;padding:6px 10px">R</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Original C++ / OpenGL (GLUT) game, compiled to WebAssembly with Emscripten.<br>
+  Music: “Real World” by Bensound (bensound.com).
+</footer>
+
+<audio id="music" src="music.m4a" loop preload="none"></audio>
+<script>
+  // Text layer: the game calls these through Emscripten (see drawText in main.cpp).
+  const tx = document.getElementById('text').getContext('2d');
+  const C = (v) => Math.round(Math.max(0, Math.min(1, v)) * 255);
+  var Module = {
+    canvas: document.getElementById('canvas'),
+    clearText() { tx.clearRect(0, 0, 800, 800); },
+    drawText(x, y, s, big, r, g, b) {
+      tx.font = big ? 'bold 24px "Times New Roman", Times, serif' : '18px Helvetica, Arial, sans-serif';
+      tx.fillStyle = `rgb(${C(r)},${C(g)},${C(b)})`;
+      tx.fillText(s, (x + 1) * 400, 800 - (y + 1) * 400);
+    },
+    onRuntimeInitialized() { document.getElementById('loading').remove(); },
+  };
+
+  // Keep arrow keys and Space from scrolling the page.
+  addEventListener('keydown', (e) => { if ([32, 37, 38, 39, 40].includes(e.keyCode)) e.preventDefault(); }, { passive: false });
+
+  // Music starts on the first key press or tap (browsers block autoplay).
+  const music = document.getElementById('music'), mute = document.getElementById('mute');
+  let muted = localStorage.getItem('vi-muted') === '1';
+  const showMute = () => { mute.textContent = muted ? '🔇 Sound off' : '🔊 Sound on'; mute.setAttribute('aria-pressed', String(muted)); };
+  const play = () => { if (!muted) music.play().catch(() => {}); };
+  showMute();
+  addEventListener('keydown', play, { once: true });
+  addEventListener('pointerdown', (e) => { if (e.target !== mute) play(); }, { once: true });
+  mute.addEventListener('click', () => {
+    muted = !muted; localStorage.setItem('vi-muted', muted ? '1' : '0'); showMute();
+    muted ? music.pause() : music.play().catch(() => {});
+    mute.blur();
+  });
+
+  // Touch buttons send the same key events the keyboard does.
+  const send = (type, code) => {
+    const e = new KeyboardEvent(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(e, 'keyCode', { get: () => code });
+    Object.defineProperty(e, 'which', { get: () => code });
+    Object.defineProperty(e, 'charCode', { get: () => (type === 'keypress' ? code : 0) });
+    window.dispatchEvent(e);
+  };
+  document.querySelectorAll('.pad button').forEach((b) => {
+    const code = +b.dataset.key; let timer = 0;
+    const down = (ev) => {
+      ev.preventDefault(); b.setPointerCapture?.(ev.pointerId); b.classList.add('on'); play();
+      send('keydown', code); send('keypress', code);
+      if (!b.dataset.hold && code >= 37 && code <= 40) timer = setInterval(() => send('keydown', code), 70);
+    };
+    const up = () => { if (!b.classList.contains('on')) return; b.classList.remove('on'); clearInterval(timer); send('keyup', code); };
+    b.addEventListener('pointerdown', down);
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+  });
+</script>
+<script src="game.js"></script>
+</body>
+</html>

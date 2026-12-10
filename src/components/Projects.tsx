@@ -31,6 +31,7 @@ function Cover({ p, onOpen, big = false }: { p: Project; onOpen: Open; big?: boo
       )}
       <span className="cover-tag">{p.category}</span>
       {p.demo && <span className="live-tag"><i aria-hidden="true" />Live</span>}
+      {p.play && <span className="live-tag"><i aria-hidden="true" />Playable</span>}
     </div>
   );
 }
@@ -38,6 +39,11 @@ function Cover({ p, onOpen, big = false }: { p: Project; onOpen: Open; big?: boo
 function Links({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      {p.play && (
+        <a href={p.play} className="btn btn-primary px-4! py-2! text-[13px]!">
+          <Icon name="play" className="h-4 w-4" /> Play now<span className="sr-only"> {p.title} in your browser</span>
+        </a>
+      )}
       <a href={`/projects/${p.slug}/`} className="link inline-flex items-center gap-2">
         Details <Icon name="arrowRight" className="h-4 w-4" /><span className="sr-only">about {p.title}</span>
       </a>

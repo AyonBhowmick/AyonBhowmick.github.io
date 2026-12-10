@@ -64,8 +64,13 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
             <div className="mt-6 flex flex-col gap-3">
+              {p.play && (
+                <a href={p.play} className="btn btn-primary">
+                  <Icon name="play" className="h-4 w-4" /> Play it in your browser
+                </a>
+              )}
 {p.repo && (
-              <a href={p.repo} target="_blank" rel="noopener" className="btn btn-primary">
+              <a href={p.repo} target="_blank" rel="noopener" className={`btn ${p.play ? 'btn-ghost' : 'btn-primary'}`}>
                 <Icon name="github" className="h-4 w-4" /> Source code on GitHub
               </a>
               )}
