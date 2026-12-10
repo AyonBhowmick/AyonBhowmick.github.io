@@ -192,23 +192,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Rice Seed Classification with CNNs',
-    slug: 'rice-seed-cnn', // page address: /projects/rice-seed-cnn/
-    kind: 'Deep learning',
-    category: 'ML & Data',
-    metric: { value: '88.54%', label: 'test accuracy' },
-    tech: ['Python', 'PyTorch', 'CNN'],
-    description:
-      'Two CNNs trained from scratch in PyTorch to classify 8 Bangladeshi rice seed varieties (BD RiceSeed dataset), comparing a baseline with a regularised model.',
-    highlights: ['Data augmentation and dropout against overfitting', 'Test accuracy 85.21% → 88.54% with regularisation', 'Per-class F1 up to 0.99'],
-    repo: 'https://github.com/AyonBhowmick/CNN-ASSIGNMENT',
-    shots: [
-      { src: 'cnn-2', alt: 'Accuracy and loss curves', w: 800, h: 529, contain: true },
-      { src: 'cnn-1', alt: 'Training images with and without augmentation', w: 800, h: 308, contain: true },
-      { src: 'cnn-3', alt: 'Confusion matrices of both models', w: 800, h: 332, contain: true },
-    ],
-  },
-  {
     title: 'Loan Approval Data Analysis',
     slug: 'loan-approval-data-analysis', // page address: /projects/loan-approval-data-analysis/
     kind: 'Data analysis',
@@ -271,6 +254,23 @@ export const projects: Project[] = [
       { src: 'ums-1', alt: 'Main screen', w: 800, h: 444 },
       { src: 'ums-2', alt: 'Login screen', w: 592, h: 312, contain: true },
       { src: 'ums-3', alt: 'Welcome screen', w: 715, h: 616, contain: true },
+    ],
+  },
+  {
+    title: 'Rice Seed Classification with CNNs',
+    slug: 'rice-seed-cnn', // page address: /projects/rice-seed-cnn/
+    kind: 'Deep learning',
+    category: 'ML & Data',
+    metric: { value: '88.54%', label: 'test accuracy' },
+    tech: ['Python', 'PyTorch', 'CNN'],
+    description:
+      'Two CNNs trained from scratch in PyTorch to classify 8 Bangladeshi rice seed varieties (BD RiceSeed dataset), comparing a baseline with a regularised model.',
+    highlights: ['Data augmentation and dropout against overfitting', 'Test accuracy 85.21% → 88.54% with regularisation', 'Per-class F1 up to 0.99'],
+    repo: 'https://github.com/AyonBhowmick/CNN-ASSIGNMENT',
+    shots: [
+      { src: 'cnn-2', alt: 'Accuracy and loss curves', w: 800, h: 529, contain: true },
+      { src: 'cnn-1', alt: 'Training images with and without augmentation', w: 800, h: 308, contain: true },
+      { src: 'cnn-3', alt: 'Confusion matrices of both models', w: 800, h: 332, contain: true },
     ],
   },
   {
