@@ -64,7 +64,7 @@ export const facts: Fact[] = [
   { value: '3.71', label: 'CGPA at AIUB', note: 'out of 4.00' },
   { value: '3', label: 'Conference papers', note: '1 published · 2 accepted' },
   { value: 'IEEE', label: 'Student Member', note: 'AIUB Student Branch · 2026 – Present' },
-  { value: '9', label: 'Projects', note: 'software · data science · deep learning' },
+  { value: '10', label: 'Projects', note: 'software · data science · deep learning' },
 ];
 
 export const navLinks: NavLink[] = [
@@ -149,6 +149,26 @@ export const inPreparation: WorkInProgress[] = [];
 // "contain: true" shows the whole image instead of cropping it.
 // "schema" draws a small diagram of the tables when there are no screenshots.
 export const projects: Project[] = [
+  {
+    title: 'Kitroom BD',
+    slug: 'kitroom-bd', // page address: /projects/kitroom-bd/
+    kind: 'Full-stack web',
+    category: 'Web',
+    featured: true,
+    metric: { value: '47', label: 'football kits in the catalogue' },
+    tech: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS', 'Zustand'],
+    description:
+      'An online football jersey shop for Bangladesh. Customers pick a size, add a name and number, and order with Cash on Delivery, while staff manage orders, stock, banners and reviews in an admin panel.',
+    highlights: ['"Find my size" helper based on height and weight', 'Stock per size, updated in the same transaction as the order', 'Admin panel with roles and permissions'],
+    demo: 'https://kitroom-bd.vercel.app', // live site (private repo)
+    shots: [
+      { src: 'kitroom-1', alt: 'Home page with offers', w: 800, h: 500 },
+      { src: 'kitroom-2', alt: 'Shop with team filters', w: 800, h: 500 },
+      { src: 'kitroom-3', alt: 'Product page with size picker', w: 800, h: 500 },
+      { src: 'kitroom-4', alt: 'Find my size', w: 800, h: 500 },
+      { src: 'kitroom-5', alt: 'Custom team kit quote', w: 800, h: 500 },
+    ],
+  },
   {
     title: 'SkillSwap Connect',
     slug: 'skillswap-connect', // page address: /projects/skillswap-connect/
